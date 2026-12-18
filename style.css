@@ -1,0 +1,105 @@
+:root{--bg:#f6f3ec;--ink:#1a1814;--muted:#6f6a5e;--line:#dcd6c8;--link:#b4441c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:90%}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit}
+.wrap{width:100%;max-width:920px;margin:0 auto;padding:0 28px}
+
+/* Top bar: Chrome-style tabs */
+header.bar{background:#e4ddcb;padding-top:14px;overflow:hidden}
+nav{display:flex;align-items:flex-end;gap:8px;height:auto}
+nav a{position:relative;display:block;padding:17px 36px 16px;border-radius:16px 16px 0 0;font-size:1.15rem;font-weight:600;letter-spacing:-.01em;text-decoration:none;color:#6a6458;background:transparent;transition:background .2s,color .2s}
+nav a:hover{background:rgba(255,255,255,.45);color:var(--ink)}
+nav a.cur{background:var(--bg);color:var(--ink)}
+nav a.pet{background:var(--link);color:#fff}
+nav a.pet:hover{background:#c24c20;color:#fff}
+nav a.pet.cur{background:var(--link);color:#fff}
+nav a.cur::before,nav a.cur::after{content:"";position:absolute;bottom:0;width:16px;height:16px;background:transparent;pointer-events:none}
+nav a.cur::before{left:-16px;border-bottom-right-radius:16px;box-shadow:6px 6px 0 6px var(--bg)}
+nav a.cur::after{right:-16px;border-bottom-left-radius:16px;box-shadow:-6px 6px 0 6px var(--bg)}
+nav a.pet.cur::before{box-shadow:6px 6px 0 6px var(--link)}
+nav a.pet.cur::after{box-shadow:-6px 6px 0 6px var(--link)}
+
+main{flex:1}
+.view:not(.active){display:none}
+.view{padding:28px 0 24px}
+
+/* Masthead: big name + world map (never overlaps text) */
+.masthead{padding:56px 0 8px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(2.8rem,8vw,5rem);font-weight:700;letter-spacing:-.055em;line-height:.95}
+.role{margin-top:14px;font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.photo{width:120px;height:120px;border-radius:50%;object-fit:cover;margin-bottom:22px;display:block}
+.map{display:block;width:100%;height:auto;justify-self:end;max-width:560px;overflow:visible}
+.map .land{fill:#ece7da;stroke:#cfc8b6;stroke-width:.6;stroke-linejoin:round}
+.map .path{fill:none;stroke:var(--link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 11s .4s cubic-bezier(.4,0,.3,1) forwards}
+.map .stop{fill:var(--bg);stroke:var(--link);stroke-width:1.6;opacity:0;animation:fade .5s forwards}
+.map .stop.first{fill:var(--link)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes fade{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.map .path{animation:none;stroke-dashoffset:0}.map .stop{animation:none;opacity:1}}
+/* Home: map goes full width under the name */
+body.home .masthead{grid-template-columns:1fr;padding-top:72px;gap:30px}
+body.home h1{font-size:clamp(3.4rem,11vw,7rem)}
+body.home .map{max-width:none}
+@media (max-width:760px){.masthead{grid-template-columns:1fr;gap:22px}.map{max-width:none}}
+
+.intro{margin-top:8px;font-size:1.2rem;line-height:1.55;max-width:46ch}
+.links{margin-top:28px;display:flex;gap:22px;font-weight:500}
+.links a,.text-link{color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.links a:hover,.text-link:hover{text-decoration-thickness:2px}
+h2{font-size:1.9rem;font-weight:700;letter-spacing:-.04em;line-height:1.15;margin-bottom:28px}
+
+/* Pet Projects */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tab{background:none;border:0;font:inherit;font-weight:500;color:var(--muted);cursor:pointer;padding:0 0 14px;margin-bottom:-1px;border-bottom:2px solid transparent}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--link)}
+.item{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;padding:44px 0;border-bottom:1px solid var(--line);align-items:start}
+.item:last-child{border-bottom:0}
+.media{position:relative;aspect-ratio:16/9;background:#ebe6da;overflow:hidden;display:grid;place-items:center;border-radius:2px}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+.media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.soon{font-size:.85rem;color:var(--muted)}
+.play{position:absolute;inset:0;border:0;background:none;cursor:pointer}
+.play::after{content:"";position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:rgba(17,20,24,.82) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/24px no-repeat}
+.item h3{font-size:1.5rem;font-weight:700;letter-spacing:-.03em;line-height:1.2}
+.item p{margin-top:10px;color:#3a362d}
+.item .tg{margin-top:12px;font-size:.88rem;color:var(--muted)}
+.item .demo{display:inline-block;margin-top:14px;font-weight:500}
+
+footer{margin-top:56px;padding:22px 0;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+@media (max-width:760px){.item{grid-template-columns:1fr;gap:16px}nav{gap:18px}}
+
+/* Pet Projects text */
+.lead{font-size:1.2rem;line-height:1.55;max-width:56ch;margin:-6px 0 36px}
+.note{margin-top:30px;max-width:60ch;font-size:1.08rem;line-height:1.6;color:#3a362d}
+.disclaimer{margin-top:6px;max-width:60ch;font-size:.85rem;color:var(--muted);border-left:2px solid var(--link);padding-left:14px}
+
+/* Alignment: everything runs to the end of the divider line */
+.intro{max-width:none;font-size:1.4rem;line-height:1.5;letter-spacing:-.015em}
+.lead,.note,.disclaimer{max-width:none}
+.tabs{gap:0}
+.tab{flex:1;text-align:center}
+
+/* Contact pop-up */
+.links{position:relative;align-items:baseline}
+button.text-link{background:none;border:0;font:inherit;font-weight:500;cursor:pointer;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+button.text-link:hover{text-decoration-thickness:2px}
+.pop{position:absolute;top:calc(100% + 14px);z-index:20;min-width:280px;background:#fbf9f4;border:1px solid var(--line);border-radius:6px;padding:18px 22px;box-shadow:0 10px 30px rgba(26,24,20,.1)}
+.pop[hidden]{display:none}
+.pop .row{display:flex;flex-direction:column;gap:2px;margin-bottom:14px;font-weight:500}
+.pop .row:last-child{margin-bottom:0}
+.pop .row span{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pop .row a{font-size:1.1rem;color:var(--ink);text-decoration:none}
+.pop .row a[href]:hover{color:var(--link);text-decoration:underline}
+.pop .x{position:absolute;top:6px;right:8px;border:0;background:none;font-size:1.3rem;line-height:1;color:var(--muted);cursor:pointer;padding:4px 6px}
+.pop .x:hover{color:var(--ink)}
+@media (max-width:760px){.pop{left:0!important}}
+
+/* Longer name + storytelling intro */
+body.home h1{font-size:clamp(2.6rem,9vw,6.2rem);line-height:1}
+body:not(.home) h1{font-size:clamp(2.2rem,5.5vw,3.4rem);line-height:1.05}
+.intro{white-space:pre-line;font-size:1.3rem;line-height:1.6;letter-spacing:-.01em}
+@media (max-width:760px){nav a{padding:14px 20px 13px;font-size:1rem}}
+.pop .row[hidden]{display:none}

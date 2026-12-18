@@ -1,0 +1,58 @@
+// ===== SITE DATA: edit this (it's the only file you need to touch) =====
+window.SITE = {
+  name: "Albert Marimon",
+  location: "Barcelona",                      // "" to hide it
+  photo: "",                                  // e.g. "photo.jpg" (put it in the repository). Empty = no photo
+  intro: "I studied Political Science with a specialisation in International Relations because I wanted to understand how the world is put together: who decides, who cooperates, and why borders keep mattering. I've never stopped asking those questions, and history is where I keep looking for the answers.\n\nTransport and mobility are a different passion, and a very practical one. I see them as engines of society and the economy: they connect people, markets and regions, and they decide who gets access to what. Done well, they can make Europe better connected, more resilient and with far more room to grow. That's why I work today in innovation in sustainable mobility, a vocation I believe has to be built at a European level, because mobility doesn't stop at national borders and neither should the way we plan it.",
+  projectsIntro: "I use AI and my own know-how to build apps tailored to what I actually need, both for fun, like flight planning, and for work, like project management. They're tools I fully control: built from scratch with AI, and running on Cloudflare with their own database and worker. No templates, no compromises, and no waiting for someone else's roadmap.",
+  linkedin: "https://www.linkedin.com/in/albert-marimon/",
+  email: "albertmarimongarcia@gmail.com"                  // shown in the Contact pop-up
+};
+
+// Each SECTION is a tab inside Pet Projects.
+// barPx: height (in px, on a 1080p video) of the white bar at the top and at the bottom, cropped on the page.
+// videoFile: own video inside the "videos" folder.  video: YouTube ID (after "v=").  demo: optional link.
+window.SECTIONS = [
+  {
+    id: "flight-simulator",
+    title: "Flight Simulator",
+    note: "Flight planning is where this started. Most of the flight planning tools out there fall short, and the really good ones sit behind a paywall and still don't work the way I think. So I built my own, tailored to how I plan and fly. They're the tools I use in my spare time whenever I sit down to fly.",
+    projects: [
+      {
+        title: "Flight Plan Simulator",
+        description: "Flight plan simulator with a route engine for waypoints, approaches and landings.",
+        tags: ["Aviation", "Routes"],
+        videoFile: "videos/flight-plan-simulator.mp4",
+        barPx: 24,
+        video: "",
+        demo: ""
+      },
+      {
+        title: "MCDU Simulator",
+        description: "Airbus A320neo MCDU trainer to practise entering the flight plan.",
+        tags: ["Aviation", "A320neo"],
+        videoFile: "videos/mcdu-simulator.mp4",
+        barPx: 68,
+        video: "",
+        demo: ""
+      }
+    ]
+  },
+  {
+    id: "project-management",
+    title: "Project Management Tool",
+    note: "I've tried plenty of project management tools: Notion, Asana, endless spreadsheets. In the end I decided to build one tailored to me and to the way I manage projects. This is it.",
+    disclaimer: "The video of the Project Management Tool is a test sample, made on purpose so I don't show my current projects or real data.",
+    projects: [
+      {
+        title: "ProPlann",
+        description: "Project management and planning tool.",
+        tags: ["Management", "Planning"],
+        videoFile: "videos/proplann.mp4",
+        barPx: 122,
+        video: "",
+        demo: ""
+      }
+    ]
+  }
+];
