@@ -17,6 +17,7 @@
 <header class="bar"><div class="wrap"><nav>
   <a class="name" href="#home" id="navHome"></a>
   <a class="pet" href="#projects">Pet Projects</a>
+  <a href="#talks">Talks &amp; Writing</a>
 </nav></div></header>
 
 <main><div class="wrap">
@@ -51,6 +52,11 @@
   <div id="panel"></div>
 </section>
 
+<section class="view" data-view="talks">
+  <h2>Talks &amp; Writing</h2>
+  <div id="talksList"></div>
+</section>
+
 </div></main>
 
 <div class="wrap"><footer id="copy"></footer></div>
@@ -75,15 +81,16 @@ function item(p) {
     media.innerHTML = `<img loading="lazy" alt="${esc(p.title)}" src="https://i.ytimg.com/vi/${esc(p.video)}/maxresdefault.jpg" onerror="this.src='https://i.ytimg.com/vi/${esc(p.video)}/hqdefault.jpg'">`;
     const btn = document.createElement('button');
     btn.className = 'play'; btn.setAttribute('aria-label', 'Play video');
-    btn.onclick = () => { media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(p.title)}"></iframe>`; };
+    btn.onclick = () => { media.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${esc(p.video)}?autoplay=1&rel=0&start=${Number(p.start) || 0}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${esc(p.title)}"></iframe>`; };
     media.append(btn);
   } else {
     media.innerHTML = '<span class="soon">Video soon</span>';
   }
   const txt = document.createElement('div');
-  txt.innerHTML = `<h3>${esc(p.title)}</h3><p>${esc(p.description)}</p>
+  txt.innerHTML = `<h3>${esc(p.title)}</h3>${p.description ? `<p>${esc(p.description)}</p>` : ''}
     <p class="tg">${(p.tags||[]).map(esc).join(' · ')}</p>
-    ${p.demo ? `<a class="text-link demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Try it</a>` : ''}`;
+    ${p.demo ? `<a class="text-link demo" href="${esc(p.demo)}" target="_blank" rel="noopener">Try it</a>` : ''}
+    ${p.link ? `<a class="text-link demo" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'Read it')}</a>` : ''}`;
   el.append(media, txt);
   return el;
 }
@@ -102,6 +109,9 @@ SEC.forEach(s => {
   $('tabs').append(b);
 });
 select(curSec);
+
+// ---------- Talks & Writing ----------
+$('talksList').replaceChildren(...(window.WRITING || []).map(item));
 
 // ---------- Page text ----------
 document.title = S.name + (S.location ? ' — ' + S.location : '');

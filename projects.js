@@ -56,3 +56,16 @@ window.SECTIONS = [
     ]
   }
 ];
+
+// ===== Talks & Writing =====
+// type goes in "tags" (e.g. "Talk", "Article").  video: YouTube ID, start: second where the video begins.
+// For an article: no video, just link: "https://..." and linkLabel: "Read it".
+window.WRITING = [
+  {
+    title: "Nemify. Datos que mueven territorios :: Nemi",
+    description: "Published by MLC ITS Euskadi, the mobility and logistics cluster of the Basque Country.",
+    tags: ["Talk"],
+    video: "BkkroLnv0vs",
+    start: 303
+  }
+];
