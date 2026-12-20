@@ -222,3 +222,7 @@ nav a.pet::after,nav a.pet.cur::after{content:none}
 @media (max-width:520px){nav{gap:26px}nav a.pet,nav a.pet.cur{padding:0 0 6px}nav a.pet::before{left:-8px;right:-8px}}
 nav a.pet::before,nav a.pet.cur::before{width:auto;height:auto;border-bottom-right-radius:999px;border-bottom-left-radius:999px}
 html{font-size:84%}
+
+/* One body-text size everywhere (same as My career) */
+.about p,.lead,.note,.item p:not(.tg),.step p{font-size:1.02rem;line-height:1.7;letter-spacing:-.005em}
+.item .tg{font-size:.85rem}
