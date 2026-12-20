@@ -185,3 +185,16 @@ body:not(.home) .globe{display:none}
 .step p{margin-top:12px;font-size:1.02rem;line-height:1.7;color:#3a3a36}
 .hl{color:var(--link);font-weight:600}
 @media (max-width:560px){.step{grid-template-columns:1fr}}
+
+/* About me block above the career */
+.about{margin-top:64px;padding-top:44px;border-top:1px solid var(--line)}
+.about h2{margin-bottom:18px}
+.about p{font-size:1.25rem;line-height:1.65;letter-spacing:-.01em}
+.career{margin-top:48px}
+
+/* Pet Projects tab: highlighted blue pill */
+nav a.pet,nav a.pet:hover,nav a.pet.cur{background:#0a6cff;color:#fff;border-radius:999px;padding:7px 18px;margin-bottom:0;box-shadow:none;transition:background .2s,box-shadow .2s}
+nav a.pet:hover{background:#2b7fff}
+nav a.pet.cur{background:#0a6cff;box-shadow:0 0 0 3px rgba(10,108,255,.22)}
+nav{align-items:center}
+@media (max-width:520px){nav a.pet,nav a.pet.cur{padding:6px 12px}}

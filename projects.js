@@ -84,3 +84,5 @@ window.CAREER = [
     "I then made the move to the private sector at {{NEMI}}, a Catalan tech SME that develops and runs a platform to digitalise {{road transport}}, with a strong focus on {{demand-responsive transport}}. There I am {{Project Manager}} of {{innovation projects}}, both national and European."
   ]}
 ];
+
+window.ABOUT = "Hi, I'm {{Albert Marimon}}, 26, from {{Barcelona}}. I'm an {{honest}}, {{ambitious}}, {{organised}} and {{resolute}} person who always looks for a {{passionate life}}. I'm passionate about {{politics}}, {{economics}}, {{history}} and {{societal affairs}}. Professionally, I'm an {{Innovation Project Manager}} at {{NEMI}}, a Catalan SME.";
