@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="bar"><div class="wrap"><nav>
@@ -53,7 +53,7 @@
 <div class="wrap"><footer id="copy"></footer></div>
 
 <script src="world.js?v=2"></script>
-<script src="projects.js?v=4"></script>
+<script src="projects.js?v=5"></script>
 <script>
 const S = window.SITE, SEC = window.SECTIONS;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -106,7 +106,7 @@ $('talksList').replaceChildren(...(window.WRITING || []).map(item));
 
 // ---------- Career ----------
 const hl = s => esc(s).replace(/\{\{(.+?)\}\}/g, '<span class="hl">$1</span>');
-$('about').innerHTML = window.ABOUT ? '<h2>About me</h2><p>' + hl(window.ABOUT) + '</p>' : '';
+$('about').innerHTML = window.ABOUT ? '<h2>About me</h2><p>' + hl(window.ABOUT) + '</p>' + (window.ENDGOAL ? '<h3>My end goal</h3><p>' + hl(window.ENDGOAL) + '</p>' : '') : '';
 $('career').innerHTML = '<h2>My career</h2>' + (window.CAREER || []).map(c =>
   `<div class="step"><div class="yr">${esc(c.year)}</div><div><h3>${esc(c.title)}</h3>${c.paras.map(p => `<p>${hl(p)}</p>`).join('')}</div></div>`).join('');
 

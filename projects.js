@@ -86,3 +86,5 @@ window.CAREER = [
 ];
 
 window.ABOUT = "Hi, I'm {{Albert Marimon}}, 26, from {{Barcelona}}. I'm an {{honest}}, {{ambitious}}, {{organised}} and {{resolute}} person who always looks for a {{passionate life}}. I'm passionate about {{politics}}, {{economics}}, {{history}} and {{societal affairs}}. Professionally, I'm an {{Innovation Project Manager}} at {{NEMI}}, a Catalan SME.";
+
+window.ENDGOAL = "My end goal is to help build a {{better world}}, a {{better society}} and a {{better Europe}}, whether through my {{work}} or in my {{free time}}.";
