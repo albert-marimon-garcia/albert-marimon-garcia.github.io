@@ -88,3 +88,24 @@ window.CAREER = [
 window.ABOUT = "Hi, I'm {{Albert Marimon}}, 26, from {{Barcelona}}. I'm an {{honest}}, {{ambitious}}, {{organised}} and {{resolute}} person who always looks for a {{passionate life}}. I'm passionate about {{politics}}, {{economics}}, {{history}} and {{societal affairs}}. Professionally, I'm an {{Innovation Project Manager}} at {{NEMI}}, a Catalan SME.";
 
 window.ENDGOAL = "My end goal is to help build a {{better world}}, a {{better society}} and a {{better Europe}}, whether through my {{work}} or in my {{free time}}.";
+
+// "Under the hood" lists, keyed by project title. [heading, text] pairs; {{words}} are highlighted.
+window.INSIDE = {
+  "Flight Plan Simulator": [
+    ["Routing engine", "Custom weighted graph search over {{VOR, NDB and RNAV}} nodes. Edges are penalised for deviation from the direct line, for detours through airfields and for pure direct legs; arrivals are anchored to the {{STRAIGHT}} (long-final) fix. Runs on a time budget, returns the best route found and alternatives at most {{20% longer}}."],
+    ["Navigation database", "{{4,448}} aerodromes with runway thresholds, {{934}} VOR/NDB navaids, {{8,977}} RNAV waypoints and approach procedures, embedded in the app."],
+    ["Terrain model", "{{Copernicus GLO-30}} DEM (30 m) resampled into {{30 to 60 arc-second}} grids by my own build script. Outside the grids, tiles are streamed on demand with {{HTTP range requests}} against Copernicus cloud-optimised GeoTIFFs, with Terrain Tiles as fallback."],
+    ["Terrain clearance", "Leg-by-leg {{MOCA}} computation against the grid, with a late-descent ({{VNAV-style}}) model for arrivals and a vertical profile chart that shows the margins."],
+    ["Aircraft performance", "Four profiles (piston single, {{Cirrus SF50}}, turboprop, airliner) with their own {{Vc, Vd, TAS, ceiling, climb rate and fuel flow}}, plus a turn model that charges a heavy turn more than a gentle one. Output: time, fuel and altitudes."],
+    ["Flight documents", "Navigation log with {{true courses and regional magnetic variation}}, destination {{METAR}}, dispatch sheet and an ATC simulator, over OpenStreetMap and satellite layers."],
+    ["Validation", "A {{30-route benchmark}} re-run after every engine change, plus real flights in {{MSFS 2024}} used as calibration reference."],
+    ["Stack", "Plain JavaScript, no framework, in a single {{3.9 MB}} file with the data embedded. Four languages, light and dark themes, served from {{Cloudflare Workers}}."]
+  ],
+  "MCDU Simulator": [
+    ["FMGC logic", "Own flight-management engine: lateral flight plan with {{leg sequencing, discontinuities, DIR TO and holds}}, plus {{temporary (TMPY) and secondary}} flight plans that are inserted or cancelled like on the aircraft."],
+    ["MCDU interface", "Page-based state machine reproducing {{line select keys, scratchpad and message handling}} for F-PLN, DIR, PROG, PERF, INIT, DATA, RAD NAV, FUEL PRED, SEC F-PLN and ATC COMM."],
+    ["Displays", "{{Navigation display}} map and a {{distance versus altitude}} vertical profile, redrawn on every change to the plan."],
+    ["Navigation data", "Same dataset as the Flight Plan Simulator, with {{SIDs}} for about 39 airports and approaches parsed from text into {{fixes}}."],
+    ["Stack", "Plain JavaScript modules, no backend, running entirely client-side and served from {{Cloudflare Workers}}."]
+  ]
+};
