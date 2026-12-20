@@ -69,3 +69,18 @@ window.WRITING = [
     start: 303
   }
 ];
+
+// Career timeline. Words in {{double braces}} are highlighted.
+window.CAREER = [
+  { year: "2018", title: "Politics, history and a first taste of work", paras: [
+    "Growing up with a deep interest in politics and history, I went on to study {{Political Science and Public Administration}} at the {{UAB}}. There I sharpened my {{critical thinking}}, my {{long-term strategic vision}} and my breadth of perspective, and I specialised in {{International Relations}} and international politics.",
+    "Over those years I worked first as a salesperson and then as {{Store Manager}} at {{Buff}}, a mountain-fashion company based in Igualada, near Barcelona. I also started a small {{online business}} selling home products with a technological twist, and worked as a {{Banking Officer}} at {{CaixaBank}}, supporting daily banking operations."
+  ]},
+  { year: "2022", title: "A turn towards business and innovation", paras: [
+    "Then came a hard decision: I stepped aside from a career in politics and made it my hobby instead. I went on to study a {{Master's in Creation and Management of Innovative Companies}} at the {{University of Barcelona}}. Already with a solid grounding in economics, I strengthened my business skills, from {{business model design}} to {{strategic planning}}.",
+    "That winter I joined {{ACCIÓ}}, the Business Development Agency of Catalonia, as an intern supporting the {{deeptech startup}} team. I was later promoted to full-time {{Consultant}}, with the mission of creating an {{international investor forum}} for Catalan startups. Over a year I organised {{four events}} and built a network of investors and startups."
+  ]},
+  { year: "2024", title: "Into the private sector", paras: [
+    "I then made the move to the private sector at {{NEMI}}, a Catalan tech SME that develops and runs a platform to digitalise {{road transport}}, with a strong focus on {{demand-responsive transport}}. There I am {{Project Manager}} of {{innovation projects}}, both national and European."
+  ]}
+];
