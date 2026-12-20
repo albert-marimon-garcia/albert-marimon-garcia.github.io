@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <header class="bar"><div class="wrap"><nav>
@@ -28,7 +28,7 @@
     <h1 id="title"></h1>
     <p class="role" id="role"></p>
   </div>
-  <canvas class="globe" id="globe" role="img" aria-label="A slowly rotating globe"></canvas>
+  <div class="globe"><canvas id="globe" role="img" aria-label="A slowly rotating globe"></canvas></div>
 </div>
 
 <section class="view" data-view="home">
@@ -61,8 +61,8 @@
 
 <div class="wrap"><footer id="copy"></footer></div>
 
-<script src="world.js"></script>
-<script src="projects.js"></script>
+<script src="world.js?v=2"></script>
+<script src="projects.js?v=2"></script>
 <script>
 const S = window.SITE, SEC = window.SECTIONS;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -170,7 +170,7 @@ $('copy').textContent = '© ' + new Date().getFullYear() + ' ' + S.name;
   function frame(now) {
     const dt = Math.min((now - last) / 1000, .1); last = now;
     if (!still) rot += SPEED * rad * dt;
-    const w = cv.clientWidth, dpr = window.devicePixelRatio || 1;
+    const w = Math.round(cv.getBoundingClientRect().width), dpr = window.devicePixelRatio || 1;
     if (!w) { if (!still) requestAnimationFrame(frame); return; }
     if (w !== size) { size = w; cv.width = cv.height = Math.round(w * dpr); }
     const R = w / 2 - 2, cx = w / 2, cy = w / 2;

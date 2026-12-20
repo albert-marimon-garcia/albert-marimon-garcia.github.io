@@ -165,3 +165,13 @@ h2{text-align:left}
 .globe,body:not(.home) .globe{width:min(100%,230px)}
 body:not(.home) .globe{display:none}
 @media (max-width:900px){.globe,body:not(.home) .globe{width:min(100%,200px)}}
+
+/* Phone: keep the menu on one line */
+nav a,nav a.cur,nav a.pet,nav a.pet.cur{white-space:nowrap}
+@media (max-width:520px){nav{gap:14px}nav a,nav a.cur,nav a.pet,nav a.pet.cur{font-size:.6rem;letter-spacing:.1em}}
+
+/* Globe box has a fixed size; the canvas only fills it (no resize feedback loop) */
+.globe,body:not(.home) .globe{position:relative;width:min(100%,230px);aspect-ratio:1;height:auto;flex:none}
+.globe canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+body:not(.home) .globe{display:none}
+@media (max-width:900px){.globe,body:not(.home) .globe{width:min(100%,200px)}body:not(.home) .globe{display:none}}
