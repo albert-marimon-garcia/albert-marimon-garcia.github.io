@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <header class="bar"><div class="wrap"><nav>
@@ -32,17 +32,6 @@
 </div>
 
 <section class="view" data-view="home">
-  <p class="intro" id="intro"></p>
-  <div class="links">
-    <a href="#projects">See my AI Pet Projects</a>
-    <a id="liBtn" href="#" target="_blank" rel="noopener">LinkedIn</a>
-    <button class="text-link" id="contactBtn" type="button" aria-haspopup="dialog" aria-expanded="false">Contact</button>
-    <div class="pop" id="pop" role="dialog" aria-label="Contact" hidden>
-      <button class="x" id="popClose" type="button" aria-label="Close">×</button>
-      <div class="row"><span>Email</span><a id="popMail" href="#"></a></div>
-      <div class="row"><span>Phone</span><a id="popTel" href="#"></a></div>
-    </div>
-  </div>
   <div class="about" id="about"></div>
   <div class="career" id="career"></div>
 </section>
@@ -126,24 +115,8 @@ document.title = S.name + (S.location ? ' — ' + S.location : '');
 $('navHome').textContent = 'About me';
 $('title').textContent = S.name;
 $('role').textContent = S.location || '';
-$('intro').textContent = S.intro;
 $('projectsIntro').textContent = S.projectsIntro || '';
-$('liBtn').href = S.linkedin;
 
-// Contact pop-up
-(function () {
-  const btn = $('contactBtn'), pop = $('pop');
-  const set = (el, val, href) => { el.parentElement.hidden = !val; if (val) { el.textContent = val; el.href = href + val.replace(/\s+/g, ''); } };
-  set($('popMail'), S.email, 'mailto:');
-  set($('popTel'), S.phone, 'tel:');
-  const close = () => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); };
-  btn.onclick = e => { e.stopPropagation(); pop.hidden = !pop.hidden; btn.setAttribute('aria-expanded', String(!pop.hidden)); if (!pop.hidden) pop.style.left = btn.offsetLeft + 'px'; };
-  $('popClose').onclick = close;
-  pop.onclick = e => e.stopPropagation();
-  document.addEventListener('click', close);
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
-  window.addEventListener('hashchange', close);
-})();
 $('photoBox').innerHTML = S.photo ? `<img class="photo" src="${esc(S.photo)}" alt="${esc(S.name)}">` : '';
 $('copy').textContent = '© ' + new Date().getFullYear() + ' ' + S.name;
 
@@ -168,7 +141,7 @@ $('copy').textContent = '© ' + new Date().getFullYear() + ' ' + S.name;
     return out.map(([lo, la]) => [lo * rad, la * rad]);
   });
 
-  const ink = '#111', land = '#dedfd7', edge = '#c4c5bb', accent = '#e8501c';
+  const ink = '#111', land = '#d6dde8', edge = '#c4cbd6', accent = '#3a5d91';
   function proj(lo, la, rot) {
     const l = lo + rot, c = Math.cos(la);
     const x = c * Math.sin(l), y = Math.sin(la), z = c * Math.cos(l);

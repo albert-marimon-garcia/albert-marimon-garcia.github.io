@@ -198,3 +198,27 @@ nav a.pet:hover{background:#2b7fff}
 nav a.pet.cur{background:#0a6cff;box-shadow:0 0 0 3px rgba(10,108,255,.22)}
 nav{align-items:center}
 @media (max-width:520px){nav a.pet,nav a.pet.cur{padding:6px 12px}}
+
+/* Home now starts with About me */
+.view[data-view="home"] .about{margin-top:0;padding-top:0;border-top:0}
+
+/* Denim blue replaces the orange accent */
+:root{--link:#3a5d91;--soft:#e2e9f3}
+nav a.pet,nav a.pet:hover,nav a.pet.cur{background:#3a5d91}
+nav a.pet:hover{background:#4a6fa5}
+nav a.pet.cur{box-shadow:0 0 0 3px rgba(58,93,145,.22)}
+.disclaimer{border-left-color:var(--link)}
+
+/* Menu: all three labels on one line, equal gaps; Pet Projects gets a small blue pill behind its text */
+nav{align-items:flex-end;gap:36px}
+nav a,nav a:hover,nav a.cur,nav a.pet,nav a.pet:hover,nav a.pet.cur{padding:0 0 6px;background:none;box-shadow:none;border-radius:0}
+nav a:not(.pet):hover,nav a.cur:not(.pet){box-shadow:0 3px 0 -1px var(--link)}
+nav a.pet{position:relative;z-index:0;color:#fff}
+nav a.pet:hover{color:#fff}
+nav a.pet::before,nav a.pet.cur::before{content:"";position:absolute;z-index:-1;top:-6px;bottom:0;left:-11px;right:-11px;border-radius:999px;background:#3a5d91;box-shadow:none;transition:background .2s,box-shadow .2s}
+nav a.pet:hover::before{background:#4a6fa5}
+nav a.pet.cur::before{box-shadow:0 0 0 2px rgba(58,93,145,.25)}
+nav a.pet::after,nav a.pet.cur::after{content:none}
+@media (max-width:520px){nav{gap:26px}nav a.pet,nav a.pet.cur{padding:0 0 6px}nav a.pet::before{left:-8px;right:-8px}}
+nav a.pet::before,nav a.pet.cur::before{width:auto;height:auto;border-bottom-right-radius:999px;border-bottom-left-radius:999px}
+html{font-size:84%}
