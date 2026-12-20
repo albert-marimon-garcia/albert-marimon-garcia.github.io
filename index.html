@@ -28,7 +28,7 @@
     <h1 id="title"></h1>
     <p class="role" id="role"></p>
   </div>
-  <svg class="map" id="map" viewBox="0 0 1000 383" role="img" aria-label="World map with a route that stops in cities around the world"></svg>
+  <canvas class="globe" id="globe" role="img" aria-label="A slowly rotating globe"></canvas>
 </div>
 
 <section class="view" data-view="home">
@@ -139,41 +139,65 @@ $('liBtn').href = S.linkedin;
 $('photoBox').innerHTML = S.photo ? `<img class="photo" src="${esc(S.photo)}" alt="${esc(S.name)}">` : '';
 $('copy').textContent = '© ' + new Date().getFullYear() + ' ' + S.name;
 
-// ---------- World map + route ----------
-(function drawMap() {
-  // Route stops as [longitude, latitude]; the route is a closed loop back to the first one
-  const STOPS = [
-    [2.17, 41.39], [2.35, 48.86], [18.41, 43.86], [31.24, 30.04], [-74.00, 40.71],
-    [-79.52, 8.98], [-56.19, -34.90], [18.42, -33.92], [77.21, 28.61], [139.69, 35.69],
-    [120.98, 14.60], [151.21, -33.87], [47.52, -18.88], [47.98, 29.38], [16.37, 48.21]
-  ];
-  const P = STOPS.map(([lon, lat]) => [(lon + 180) * 1000 / 360, (80 - lat) * 1000 / 360]);
-  const N = P.length, f = v => v.toFixed(1);
-  const at = i => P[((i % N) + N) % N];
-  const dist = (a, b) => Math.max(Math.hypot(a[0]-b[0], a[1]-b[1]), 1e-6);
+// ---------- Rotating globe ----------
+(function globe() {
+  const cv = $('globe'), ctx = cv.getContext('2d');
+  const rad = Math.PI / 180, TILT = 18 * rad, SPEED = 7;            // degrees per second
+  const BCN = [2.17, 41.39];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Smooth closed curve: centripetal Catmull-Rom converted to cubic Beziers
-  let d = `M${f(P[0][0])} ${f(P[0][1])}`;
-  const seg = [];
-  for (let i = 0; i < N; i++) {
-    const p0 = at(i-1), p1 = at(i), p2 = at(i+1), p3 = at(i+2);
-    const d1 = Math.sqrt(dist(p0, p1)), d2 = Math.sqrt(dist(p1, p2)), d3 = Math.sqrt(dist(p2, p3));
-    const b1 = [0, 1].map(k => (d1*d1*p2[k] - d2*d2*p0[k] + (2*d1*d1 + 3*d1*d2 + d2*d2)*p1[k]) / (3*d1*(d1 + d2)));
-    const b2 = [0, 1].map(k => (d3*d3*p1[k] - d2*d2*p3[k] + (2*d3*d3 + 3*d3*d2 + d2*d2)*p2[k]) / (3*d3*(d3 + d2)));
-    d += `C${f(b1[0])} ${f(b1[1])} ${f(b2[0])} ${f(b2[1])} ${f(p2[0])} ${f(p2[1])}`;
-    seg.push(dist(p1, p2));
+  // World path (equirectangular) -> rings of [lon, lat], densified so edges follow the sphere
+  const rings = (window.WORLD_PATH || '').split('M').filter(Boolean).map(s => {
+    const n = s.replace('Z', '').split('L').map(p => p.trim().split(' ').map(Number));
+    const pts = n.map(([x, y]) => [x * 0.36 - 180, 80 - y * 0.36]);
+    const out = [];
+    pts.forEach((p, i) => {
+      out.push(p);
+      const q = pts[(i + 1) % pts.length];
+      const steps = Math.ceil(Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1])) / 2);
+      for (let k = 1; k < steps; k++) out.push([p[0] + (q[0] - p[0]) * k / steps, p[1] + (q[1] - p[1]) * k / steps]);
+    });
+    return out.map(([lo, la]) => [lo * rad, la * rad]);
+  });
+
+  const ink = '#111', land = '#dedfd7', edge = '#c4c5bb', accent = '#e8501c';
+  function proj(lo, la, rot) {
+    const l = lo + rot, c = Math.cos(la);
+    const x = c * Math.sin(l), y = Math.sin(la), z = c * Math.cos(l);
+    return [x, y * Math.cos(TILT) - z * Math.sin(TILT), y * Math.sin(TILT) + z * Math.cos(TILT)];
   }
-
-  // Each dot appears when the line reaches it
-  const total = seg.reduce((a, b) => a + b, 0), DUR = 11, START = 0.4;
-  let acc = 0;
-  const dots = P.map((p, i) => {
-    const delay = (START + DUR * acc / total).toFixed(2);
-    acc += seg[i];
-    return `<circle class="stop${i === 0 ? ' first' : ''}" cx="${f(p[0])}" cy="${f(p[1])}" r="${i === 0 ? 4.5 : 3.6}" style="animation-delay:${delay}s"/>`;
-  }).join('');
-
-  $('map').innerHTML = `<path class="land" d="${window.WORLD_PATH || ''}"/><path class="path" pathLength="1" d="${d}"/>${dots}`;
+  let rot = -BCN[0] * rad, last = performance.now(), size = 0;
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, .1); last = now;
+    if (!still) rot += SPEED * rad * dt;
+    const w = cv.clientWidth, dpr = window.devicePixelRatio || 1;
+    if (!w) { if (!still) requestAnimationFrame(frame); return; }
+    if (w !== size) { size = w; cv.width = cv.height = Math.round(w * dpr); }
+    const R = w / 2 - 2, cx = w / 2, cy = w / 2;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, w);
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fillStyle = '#fff'; ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.clip();
+    ctx.fillStyle = land; ctx.strokeStyle = edge; ctx.lineWidth = .6;
+    for (const ring of rings) {
+      let any = false; ctx.beginPath();
+      ring.forEach(([lo, la], i) => {
+        let [x, y, z] = proj(lo, la, rot);
+        if (z > 0) any = true; else { const h = Math.hypot(x, y) || 1; x /= h; y /= h; }
+        i ? ctx.lineTo(cx + x * R, cy - y * R) : ctx.moveTo(cx + x * R, cy - y * R);
+      });
+      if (any) { ctx.closePath(); ctx.fill(); }
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.stroke();
+    const [bx, by, bz] = proj(BCN[0] * rad, BCN[1] * rad, rot);
+    if (bz > 0.05) {
+      ctx.beginPath(); ctx.arc(cx + bx * R, cy - by * R, 5, 0, 7);
+      ctx.fillStyle = accent; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+    }
+    if (!still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 
 // ---------- Views ----------
